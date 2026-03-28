@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { StatusBar } from 'expo-status-bar';
 import { AuthProvider } from './src/contexts/AuthContext';
 import { getOnboarded } from './src/utils/storage';
+import { useNotifications } from './src/hooks/useNotifications';
 import OnboardingScreen from './src/screens/OnboardingScreen';
 import AppNavigator from './src/navigation/AppNavigator';
 
@@ -18,7 +19,13 @@ const navTheme = {
   },
 };
 
+function NotificationHandler({ navigationRef }) {
+  useNotifications(navigationRef);
+  return null;
+}
+
 export default function App() {
+  const navigationRef = useRef(null);
   const [isOnboarded, setIsOnboarded] = useState(null);
 
   useEffect(() => {
@@ -42,8 +49,9 @@ export default function App() {
 
   return (
     <AuthProvider>
-      <NavigationContainer theme={navTheme}>
+      <NavigationContainer theme={navTheme} ref={navigationRef}>
         <StatusBar style="light" />
+        <NotificationHandler navigationRef={navigationRef} />
         <AppNavigator onReset={() => setIsOnboarded(false)} />
       </NavigationContainer>
     </AuthProvider>

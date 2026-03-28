@@ -27,6 +27,9 @@ import RideNetworkScreen from '../screens/RideNetworkScreen';
 import RideDetailScreen from '../screens/RideDetailScreen';
 import OfferRideScreen from '../screens/OfferRideScreen';
 import RideTrackingScreen from '../screens/RideTrackingScreen';
+import PortfolioScreen from '../screens/PortfolioScreen';
+import SessionLogScreen from '../screens/SessionLogScreen';
+import AdminModerationScreen from '../screens/AdminModerationScreen';
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -60,6 +63,7 @@ function HomeStack({ onReset }) {
       />
       <Stack.Screen name="Emergency" component={EmergencyScreen} options={{ title: '' }} />
       <Stack.Screen name="ProgramDetail" component={ProgramDetailScreen} options={{ title: '', headerBackTitle: 'Back' }} />
+      <Stack.Screen name="Portfolio" component={PortfolioScreen} options={{ title: 'My Portfolio', headerBackTitle: 'Back' }} />
       <Stack.Screen name="Profile" options={{ title: 'Profile' }}>
         {(props) => <ProfileScreen {...props} onReset={onReset} />}
       </Stack.Screen>
@@ -233,6 +237,14 @@ function GuardianTabs() {
   );
 }
 
+function SessionStack() {
+  return (
+    <Stack.Navigator screenOptions={screenOptions}>
+      <Stack.Screen name="SessionLog" component={SessionLogScreen} options={{ title: 'Log a Session' }} />
+    </Stack.Navigator>
+  );
+}
+
 function MentorTabs() {
   return (
     <Tab.Navigator screenOptions={defaultTabOptions}>
@@ -247,7 +259,7 @@ function MentorTabs() {
       />
       <Tab.Screen
         name="Sessions"
-        component={ComingSoonScreen}
+        component={SessionStack}
         options={{
           tabBarIcon: ({ focused, color, size }) => (
             <Ionicons name={focused ? 'calendar' : 'calendar-outline'} size={size} color={color} />
