@@ -3,6 +3,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, FONTS } from '../utils/theme';
+import { useAuth } from '../contexts/AuthContext';
 
 import HomeScreen from '../screens/HomeScreen';
 import SkillTreeScreen from '../screens/SkillTreeScreen';
@@ -10,6 +11,9 @@ import LessonScreen from '../screens/LessonScreen';
 import EmergencyScreen from '../screens/EmergencyScreen';
 import AskDadScreen from '../screens/AskDadScreen';
 import ProfileScreen from '../screens/ProfileScreen';
+import ExploreScreen from '../screens/ExploreScreen';
+import ProgramDetailScreen from '../screens/ProgramDetailScreen';
+import GuardianDashboardScreen from '../screens/GuardianDashboardScreen';
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -20,6 +24,8 @@ const screenOptions = {
   headerTitleStyle: { fontWeight: FONTS.weights.semibold },
   headerShadowVisible: false,
 };
+
+// ─── Kid/Teen Stack (original flow + explore tab coming in Layer 1) ───
 
 function HomeStack({ onReset }) {
   return (
@@ -32,10 +38,7 @@ function HomeStack({ onReset }) {
       <Stack.Screen
         name="SkillTree"
         component={SkillTreeScreen}
-        options={({ route }) => ({
-          title: '',
-          headerBackTitle: 'Back',
-        })}
+        options={{ title: '', headerBackTitle: 'Back' }}
       />
       <Stack.Screen
         name="Lesson"
@@ -43,65 +46,285 @@ function HomeStack({ onReset }) {
         options={{ title: '', headerBackTitle: 'Back' }}
       />
       <Stack.Screen name="Emergency" component={EmergencyScreen} options={{ title: '' }} />
-      <Stack.Screen
-        name="Profile"
-        options={{ title: 'Profile' }}
-      >
+      <Stack.Screen name="ProgramDetail" component={ProgramDetailScreen} options={{ title: '', headerBackTitle: 'Back' }} />
+      <Stack.Screen name="Profile" options={{ title: 'Profile' }}>
         {(props) => <ProfileScreen {...props} onReset={onReset} />}
       </Stack.Screen>
     </Stack.Navigator>
   );
 }
 
-export default function AppNavigator({ onReset }) {
+// ─── Placeholder screens for future roles ───
+
+function ComingSoonScreen() {
+  const React = require('react');
+  const { View, Text } = require('react-native');
   return (
-    <Tab.Navigator
-      screenOptions={({ route }) => ({
-        tabBarIcon: ({ focused, color, size }) => {
-          let iconName;
-          if (route.name === 'Home') iconName = focused ? 'home' : 'home-outline';
-          else if (route.name === 'Ask Dad') iconName = focused ? 'chatbubbles' : 'chatbubbles-outline';
-          else if (route.name === 'Emergency') iconName = focused ? 'warning' : 'warning-outline';
-          return <Ionicons name={iconName} size={size} color={color} />;
-        },
-        tabBarActiveTintColor: COLORS.primary,
-        tabBarInactiveTintColor: COLORS.textMuted,
-        tabBarStyle: {
-          backgroundColor: COLORS.bg,
-          borderTopColor: COLORS.border,
-          paddingBottom: 4,
-          height: 60,
-        },
-        tabBarLabelStyle: {
-          fontSize: FONTS.sizes.xs,
-          fontWeight: FONTS.weights.medium,
-        },
-        headerShown: false,
-      })}
-    >
+    <View style={{ flex: 1, backgroundColor: COLORS.bg, alignItems: 'center', justifyContent: 'center', padding: 24 }}>
+      <Text style={{ fontSize: 48, marginBottom: 16 }}>🚧</Text>
+      <Text style={{ fontSize: 20, fontWeight: '700', color: COLORS.text, textAlign: 'center' }}>
+        Coming Soon
+      </Text>
+      <Text style={{ fontSize: 14, color: COLORS.textSecondary, textAlign: 'center', marginTop: 8, lineHeight: 22 }}>
+        This section is being built. Check back soon for updates.
+      </Text>
+    </View>
+  );
+}
+
+// ─── Role-based tab configurations ───
+
+function ExploreStack() {
+  return (
+    <Stack.Navigator screenOptions={screenOptions}>
+      <Stack.Screen name="ExploreMain" component={ExploreScreen} options={{ title: 'Explore Programs' }} />
+      <Stack.Screen name="ProgramDetail" component={ProgramDetailScreen} options={{ title: '', headerBackTitle: 'Back' }} />
+    </Stack.Navigator>
+  );
+}
+
+function KidTabs({ onReset }) {
+  return (
+    <Tab.Navigator screenOptions={defaultTabOptions}>
       <Tab.Screen name="Home">
         {() => <HomeStack onReset={onReset} />}
       </Tab.Screen>
       <Tab.Screen
+        name="Explore"
+        component={ExploreStack}
+        options={{
+          tabBarIcon: ({ focused, color, size }) => (
+            <Ionicons name={focused ? 'compass' : 'compass-outline'} size={size} color={color} />
+          ),
+        }}
+      />
+      <Tab.Screen
         name="Ask Dad"
         component={AskDadScreen}
         options={{
-          tabBarBadge: undefined,
+          tabBarIcon: ({ focused, color, size }) => (
+            <Ionicons name={focused ? 'chatbubbles' : 'chatbubbles-outline'} size={size} color={color} />
+          ),
         }}
       />
       <Tab.Screen
         name="Emergency"
         component={EmergencyScreen}
         options={{
-          tabBarIcon: ({ focused, size }) => (
-            <Ionicons
-              name={focused ? 'warning' : 'warning-outline'}
-              size={size}
-              color={COLORS.red}
-            />
+          tabBarIcon: ({ size }) => (
+            <Ionicons name="warning-outline" size={size} color={COLORS.red} />
+          ),
+          tabBarActiveTintColor: COLORS.red,
+        }}
+      />
+    </Tab.Navigator>
+  );
+}
+
+function GuardianExploreStack() {
+  return (
+    <Stack.Navigator screenOptions={screenOptions}>
+      <Stack.Screen name="ExploreMain" component={ExploreScreen} options={{ title: 'Find Programs' }} />
+      <Stack.Screen name="ProgramDetail" component={ProgramDetailScreen} options={{ title: '', headerBackTitle: 'Back' }} />
+    </Stack.Navigator>
+  );
+}
+
+function GuardianTabs() {
+  return (
+    <Tab.Navigator screenOptions={defaultTabOptions}>
+      <Tab.Screen
+        name="Dashboard"
+        component={GuardianDashboardScreen}
+        options={{
+          tabBarIcon: ({ focused, color, size }) => (
+            <Ionicons name={focused ? 'grid' : 'grid-outline'} size={size} color={color} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="Explore"
+        component={GuardianExploreStack}
+        options={{
+          tabBarIcon: ({ focused, color, size }) => (
+            <Ionicons name={focused ? 'compass' : 'compass-outline'} size={size} color={color} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="Messages"
+        component={ComingSoonScreen}
+        options={{
+          tabBarIcon: ({ focused, color, size }) => (
+            <Ionicons name={focused ? 'chatbox' : 'chatbox-outline'} size={size} color={color} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="Profile"
+        component={ComingSoonScreen}
+        options={{
+          tabBarIcon: ({ focused, color, size }) => (
+            <Ionicons name={focused ? 'person' : 'person-outline'} size={size} color={color} />
           ),
         }}
       />
     </Tab.Navigator>
   );
+}
+
+function MentorTabs() {
+  return (
+    <Tab.Navigator screenOptions={defaultTabOptions}>
+      <Tab.Screen
+        name="Dashboard"
+        component={ComingSoonScreen}
+        options={{
+          tabBarIcon: ({ focused, color, size }) => (
+            <Ionicons name={focused ? 'grid' : 'grid-outline'} size={size} color={color} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="Sessions"
+        component={ComingSoonScreen}
+        options={{
+          tabBarIcon: ({ focused, color, size }) => (
+            <Ionicons name={focused ? 'calendar' : 'calendar-outline'} size={size} color={color} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="Messages"
+        component={ComingSoonScreen}
+        options={{
+          tabBarIcon: ({ focused, color, size }) => (
+            <Ionicons name={focused ? 'chatbox' : 'chatbox-outline'} size={size} color={color} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="Profile"
+        component={ComingSoonScreen}
+        options={{
+          tabBarIcon: ({ focused, color, size }) => (
+            <Ionicons name={focused ? 'person' : 'person-outline'} size={size} color={color} />
+          ),
+        }}
+      />
+    </Tab.Navigator>
+  );
+}
+
+function OrgTabs() {
+  return (
+    <Tab.Navigator screenOptions={defaultTabOptions}>
+      <Tab.Screen
+        name="Programs"
+        component={ComingSoonScreen}
+        options={{
+          tabBarIcon: ({ focused, color, size }) => (
+            <Ionicons name={focused ? 'list' : 'list-outline'} size={size} color={color} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="Analytics"
+        component={ComingSoonScreen}
+        options={{
+          tabBarIcon: ({ focused, color, size }) => (
+            <Ionicons name={focused ? 'bar-chart' : 'bar-chart-outline'} size={size} color={color} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="Profile"
+        component={ComingSoonScreen}
+        options={{
+          tabBarIcon: ({ focused, color, size }) => (
+            <Ionicons name={focused ? 'person' : 'person-outline'} size={size} color={color} />
+          ),
+        }}
+      />
+    </Tab.Navigator>
+  );
+}
+
+function SponsorTabs() {
+  return (
+    <Tab.Navigator screenOptions={defaultTabOptions}>
+      <Tab.Screen
+        name="Impact"
+        component={ComingSoonScreen}
+        options={{
+          tabBarIcon: ({ focused, color, size }) => (
+            <Ionicons name={focused ? 'heart' : 'heart-outline'} size={size} color={color} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="Browse"
+        component={ComingSoonScreen}
+        options={{
+          tabBarIcon: ({ focused, color, size }) => (
+            <Ionicons name={focused ? 'search' : 'search-outline'} size={size} color={color} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="Profile"
+        component={ComingSoonScreen}
+        options={{
+          tabBarIcon: ({ focused, color, size }) => (
+            <Ionicons name={focused ? 'person' : 'person-outline'} size={size} color={color} />
+          ),
+        }}
+      />
+    </Tab.Navigator>
+  );
+}
+
+// ─── Shared tab bar styling ───
+
+const defaultTabOptions = ({ route }) => ({
+  tabBarIcon: ({ focused, color, size }) => {
+    let iconName;
+    if (route.name === 'Home') iconName = focused ? 'home' : 'home-outline';
+    else if (route.name === 'Ask Dad') iconName = focused ? 'chatbubbles' : 'chatbubbles-outline';
+    else if (route.name === 'Emergency') iconName = focused ? 'warning' : 'warning-outline';
+    return <Ionicons name={iconName} size={size} color={color} />;
+  },
+  tabBarActiveTintColor: COLORS.primary,
+  tabBarInactiveTintColor: COLORS.textMuted,
+  tabBarStyle: {
+    backgroundColor: COLORS.bg,
+    borderTopColor: COLORS.border,
+    paddingBottom: 4,
+    height: 60,
+  },
+  tabBarLabelStyle: {
+    fontSize: FONTS.sizes.xs,
+    fontWeight: FONTS.weights.medium,
+  },
+  headerShown: false,
+});
+
+// ─── Main Navigator — routes by role ───
+
+export default function AppNavigator({ onReset }) {
+  const { role } = useAuth();
+
+  // Default to kid tabs (works for unauthenticated / offline users too)
+  switch (role) {
+    case 'guardian':
+      return <GuardianTabs />;
+    case 'mentor':
+      return <MentorTabs />;
+    case 'org':
+      return <OrgTabs />;
+    case 'sponsor':
+      return <SponsorTabs />;
+    default:
+      return <KidTabs onReset={onReset} />;
+  }
 }

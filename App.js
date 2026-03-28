@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { StatusBar } from 'expo-status-bar';
+import { AuthProvider } from './src/contexts/AuthContext';
 import { getOnboarded } from './src/utils/storage';
 import OnboardingScreen from './src/screens/OnboardingScreen';
 import AppNavigator from './src/navigation/AppNavigator';
@@ -32,17 +33,19 @@ export default function App() {
 
   if (!isOnboarded) {
     return (
-      <>
+      <AuthProvider>
         <StatusBar style="light" />
         <OnboardingScreen onComplete={() => setIsOnboarded(true)} />
-      </>
+      </AuthProvider>
     );
   }
 
   return (
-    <NavigationContainer theme={navTheme}>
-      <StatusBar style="light" />
-      <AppNavigator onReset={() => setIsOnboarded(false)} />
-    </NavigationContainer>
+    <AuthProvider>
+      <NavigationContainer theme={navTheme}>
+        <StatusBar style="light" />
+        <AppNavigator onReset={() => setIsOnboarded(false)} />
+      </NavigationContainer>
+    </AuthProvider>
   );
 }
