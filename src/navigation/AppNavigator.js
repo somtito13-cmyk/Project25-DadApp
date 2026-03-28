@@ -23,6 +23,10 @@ import GearDetailScreen from '../screens/GearDetailScreen';
 import PostGearScreen from '../screens/PostGearScreen';
 import SponsorDashboardScreen from '../screens/SponsorDashboardScreen';
 import SponsorBrowseScreen from '../screens/SponsorBrowseScreen';
+import RideNetworkScreen from '../screens/RideNetworkScreen';
+import RideDetailScreen from '../screens/RideDetailScreen';
+import OfferRideScreen from '../screens/OfferRideScreen';
+import RideTrackingScreen from '../screens/RideTrackingScreen';
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -97,6 +101,17 @@ function MentorStack() {
     <Stack.Navigator screenOptions={screenOptions}>
       <Stack.Screen name="MentorDiscovery" component={MentorDiscoveryScreen} options={{ title: 'Find a Mentor' }} />
       <Stack.Screen name="MentorProfile" component={MentorProfileScreen} options={{ title: '', headerBackTitle: 'Back' }} />
+    </Stack.Navigator>
+  );
+}
+
+function RideStack() {
+  return (
+    <Stack.Navigator screenOptions={screenOptions}>
+      <Stack.Screen name="RideNetwork" component={RideNetworkScreen} options={{ title: 'Rides' }} />
+      <Stack.Screen name="RideDetail" component={RideDetailScreen} options={{ title: '', headerBackTitle: 'Back' }} />
+      <Stack.Screen name="OfferRide" component={OfferRideScreen} options={{ title: 'Offer a Ride', headerBackTitle: 'Back' }} />
+      <Stack.Screen name="RideTracking" component={RideTrackingScreen} options={{ title: 'Live Tracking', headerBackTitle: 'Back' }} />
     </Stack.Navigator>
   );
 }
@@ -206,11 +221,11 @@ function GuardianTabs() {
         }}
       />
       <Tab.Screen
-        name="Messages"
-        component={MessagesStack}
+        name="Rides"
+        component={RideStack}
         options={{
           tabBarIcon: ({ focused, color, size }) => (
-            <Ionicons name={focused ? 'chatbox' : 'chatbox-outline'} size={size} color={color} />
+            <Ionicons name={focused ? 'car' : 'car-outline'} size={size} color={color} />
           ),
         }}
       />
