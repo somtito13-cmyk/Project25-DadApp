@@ -18,6 +18,11 @@ import MessagesScreen from '../screens/MessagesScreen';
 import ChatScreen from '../screens/ChatScreen';
 import MentorDiscoveryScreen from '../screens/MentorDiscoveryScreen';
 import MentorProfileScreen from '../screens/MentorProfileScreen';
+import GearExchangeScreen from '../screens/GearExchangeScreen';
+import GearDetailScreen from '../screens/GearDetailScreen';
+import PostGearScreen from '../screens/PostGearScreen';
+import SponsorDashboardScreen from '../screens/SponsorDashboardScreen';
+import SponsorBrowseScreen from '../screens/SponsorBrowseScreen';
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -92,6 +97,25 @@ function MentorStack() {
     <Stack.Navigator screenOptions={screenOptions}>
       <Stack.Screen name="MentorDiscovery" component={MentorDiscoveryScreen} options={{ title: 'Find a Mentor' }} />
       <Stack.Screen name="MentorProfile" component={MentorProfileScreen} options={{ title: '', headerBackTitle: 'Back' }} />
+    </Stack.Navigator>
+  );
+}
+
+function GearStack() {
+  return (
+    <Stack.Navigator screenOptions={screenOptions}>
+      <Stack.Screen name="GearExchange" component={GearExchangeScreen} options={{ title: 'Gear Exchange' }} />
+      <Stack.Screen name="GearDetail" component={GearDetailScreen} options={{ title: '', headerBackTitle: 'Back' }} />
+      <Stack.Screen name="PostGear" component={PostGearScreen} options={{ title: 'Donate Gear', headerBackTitle: 'Back' }} />
+    </Stack.Navigator>
+  );
+}
+
+function SponsorStack() {
+  return (
+    <Stack.Navigator screenOptions={screenOptions}>
+      <Stack.Screen name="SponsorDashboard" component={SponsorDashboardScreen} options={{ title: 'My Impact' }} />
+      <Stack.Screen name="SponsorBrowse" component={SponsorBrowseScreen} options={{ title: 'Sponsor', headerBackTitle: 'Back' }} />
     </Stack.Navigator>
   );
 }
@@ -173,20 +197,20 @@ function GuardianTabs() {
         }}
       />
       <Tab.Screen
+        name="Gear"
+        component={GearStack}
+        options={{
+          tabBarIcon: ({ focused, color, size }) => (
+            <Ionicons name={focused ? 'gift' : 'gift-outline'} size={size} color={color} />
+          ),
+        }}
+      />
+      <Tab.Screen
         name="Messages"
         component={MessagesStack}
         options={{
           tabBarIcon: ({ focused, color, size }) => (
             <Ionicons name={focused ? 'chatbox' : 'chatbox-outline'} size={size} color={color} />
-          ),
-        }}
-      />
-      <Tab.Screen
-        name="Profile"
-        component={ComingSoonScreen}
-        options={{
-          tabBarIcon: ({ focused, color, size }) => (
-            <Ionicons name={focused ? 'person' : 'person-outline'} size={size} color={color} />
           ),
         }}
       />
@@ -276,7 +300,7 @@ function SponsorTabs() {
     <Tab.Navigator screenOptions={defaultTabOptions}>
       <Tab.Screen
         name="Impact"
-        component={ComingSoonScreen}
+        component={SponsorStack}
         options={{
           tabBarIcon: ({ focused, color, size }) => (
             <Ionicons name={focused ? 'heart' : 'heart-outline'} size={size} color={color} />
@@ -284,11 +308,11 @@ function SponsorTabs() {
         }}
       />
       <Tab.Screen
-        name="Browse"
-        component={ComingSoonScreen}
+        name="Gear"
+        component={GearStack}
         options={{
           tabBarIcon: ({ focused, color, size }) => (
-            <Ionicons name={focused ? 'search' : 'search-outline'} size={size} color={color} />
+            <Ionicons name={focused ? 'gift' : 'gift-outline'} size={size} color={color} />
           ),
         }}
       />
