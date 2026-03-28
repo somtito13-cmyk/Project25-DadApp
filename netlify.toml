@@ -1,0 +1,11 @@
+[build]
+  publish = "dist"
+  command = "npx expo export --platform web"
+
+[functions]
+  directory = "netlify/functions"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

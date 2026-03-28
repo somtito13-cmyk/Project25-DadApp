@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Dad App — Real Skills. Real Talk. No Judgment.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0F172A;
+  --card: #1E293B;
+  --primary: #2563EB;
+  --text: #F8FAFC;
+  --text-muted: #94A3B8;
+  --green: #10B981;
+  --amber: #F59E0B;
+  --indigo: #6366F1;
+  --border: #334155;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+}
+nav .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nav-logo {
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+.nav-logo span { color: var(--primary); }
+.nav-cta {
+  background: var(--primary);
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.nav-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4);
+}
+
+/* ─── HERO ─── */
+.hero {
+  padding: 140px 0 80px;
+  text-align: center;
+  position: relative;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -200px; left: 50%;
+  transform: translateX(-50%);
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(37,99,235,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(37, 99, 235, 0.15);
+  border: 1px solid rgba(37, 99, 235, 0.3);
+  color: #93C5FD;
+  padding: 6px 16px;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-bottom: 28px;
+}
+.hero h1 {
+  font-size: clamp(2.8rem, 7vw, 4.5rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-bottom: 20px;
+}
+.hero h1 .highlight {
+  background: linear-gradient(135deg, var(--primary), #818CF8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-tagline {
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+  color: var(--text-muted);
+  max-width: 520px;
+  margin: 0 auto 40px;
+  font-weight: 400;
+}
+.hero-buttons {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 56px;
+}
+.btn-store {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 14px 28px;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.25s;
+}
+.btn-store:hover {
+  background: #253350;
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+.btn-store svg { width: 28px; height: 28px; }
+.btn-store .store-label { text-align: left; line-height: 1.2; }
+.btn-store .store-label small { font-size: 0.7rem; font-weight: 400; color: var(--text-muted); display: block; }
+
+/* Phone mockup */
+.phone-mockup {
+  max-width: 300px;
+  margin: 0 auto;
+  background: var(--card);
+  border-radius: 32px;
+  border: 3px solid var(--border);
+  padding: 16px;
+  position: relative;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+}
+.phone-notch {
+  width: 120px; height: 28px;
+  background: var(--bg);
+  border-radius: 0 0 16px 16px;
+  margin: -16px auto 16px;
+}
+.phone-screen {
+  background: linear-gradient(180deg, #0F172A 0%, #1a2744 100%);
+  border-radius: 20px;
+  padding: 32px 20px;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.phone-screen .app-icon {
+  width: 64px; height: 64px;
+  background: var(--primary);
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem;
+  font-weight: 900;
+}
+.phone-screen .app-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+.phone-screen .skill-pills {
+  display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+}
+.phone-screen .pill {
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.pill-green { background: rgba(16,185,129,0.15); color: var(--green); }
+.pill-amber { background: rgba(245,158,11,0.15); color: var(--amber); }
+.pill-indigo { background: rgba(99,102,241,0.15); color: var(--indigo); }
+
+/* ─── STATS ─── */
+.stats {
+  padding: 56px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  text-align: center;
+}
+.stat-item h3 {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+.stat-item h3.blue { color: var(--primary); }
+.stat-item h3.green { color: var(--green); }
+.stat-item h3.amber { color: var(--amber); }
+.stat-item h3.indigo { color: var(--indigo); }
+.stat-item p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ─── SECTION SHARED ─── */
+section { padding: 80px 0; }
+.section-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+.section-sub {
+  color: var(--text-muted);
+  max-width: 560px;
+  font-size: 1.05rem;
+}
+.section-header { margin-bottom: 48px; }
+.section-header.center { text-align: center; }
+.section-header.center .section-sub { margin: 0 auto; }
+
+/* ─── FEATURES ─── */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+.feature-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 36px 32px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+.feature-card.green::before { background: linear-gradient(90deg, var(--green), #34D399); }
+.feature-card.amber::before { background: linear-gradient(90deg, var(--amber), #FBBF24); }
+.feature-card.indigo::before { background: linear-gradient(90deg, var(--indigo), #818CF8); }
+.feature-card:hover {
+  transform: translateY(-4px);
+  border-color: transparent;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+.feature-card.green:hover { border-color: rgba(16,185,129,0.3); }
+.feature-card.amber:hover { border-color: rgba(245,158,11,0.3); }
+.feature-card.indigo:hover { border-color: rgba(99,102,241,0.3); }
+.feature-icon {
+  width: 56px; height: 56px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+}
+.green .feature-icon { background: rgba(16,185,129,0.12); }
+.amber .feature-icon { background: rgba(245,158,11,0.12); }
+.indigo .feature-icon { background: rgba(99,102,241,0.12); }
+.feature-card h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.feature-card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.feature-card li {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  padding-left: 24px;
+  position: relative;
+}
+.feature-card li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 8px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+}
+.green li::before { background: var(--green); }
+.amber li::before { background: var(--amber); }
+.indigo li::before { background: var(--indigo); }
+
+/* ─── ASK A DAD ─── */
+.ask-dad {
+  background: var(--card);
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.ask-dad-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding: 56px 48px;
+}
+.ask-dad-text { max-width: 440px; }
+.ask-dad-text p { color: var(--text-muted); margin-top: 16px; font-size: 1rem; line-height: 1.7; }
+
+.chat-mock {
+  background: var(--bg);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border: 1px solid var(--border);
+}
+.chat-bubble {
+  max-width: 85%;
+  padding: 14px 18px;
+  border-radius: 18px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.chat-user {
+  align-self: flex-end;
+  background: var(--primary);
+  border-bottom-right-radius: 6px;
+}
+.chat-ai {
+  align-self: flex-start;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 6px;
+  color: var(--text-muted);
+}
+.chat-ai strong { color: var(--text); }
+.chat-typing {
+  align-self: flex-start;
+  display: flex;
+  gap: 4px;
+  padding: 12px 18px;
+}
+.chat-typing span {
+  width: 8px; height: 8px;
+  background: var(--text-muted);
+  border-radius: 50%;
+  animation: typing 1.4s infinite;
+}
+.chat-typing span:nth-child(2) { animation-delay: 0.2s; }
+.chat-typing span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typing {
+  0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-4px); }
+}
+
+/* ─── EMERGENCY ─── */
+.emergency {
+  background: linear-gradient(135deg, rgba(239,68,68,0.08), rgba(245,158,11,0.06));
+  border: 1px solid rgba(239,68,68,0.2);
+  border-radius: 24px;
+  padding: 56px 48px;
+  text-align: center;
+}
+.emergency-icon {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+.emergency .section-title { color: #FCA5A5; }
+.emergency p {
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto 32px;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+.emergency-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.emergency-item {
+  background: rgba(15,23,42,0.6);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  text-align: left;
+}
+.emergency-item h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+.emergency-item p { font-size: 0.82rem; color: var(--text-muted); margin: 0; }
+
+/* ─── GAMIFICATION ─── */
+.gamification-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.gamification-text p { color: var(--text-muted); margin-top: 16px; font-size: 1rem; line-height: 1.7; }
+.xp-features {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 32px;
+}
+.xp-item {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.xp-icon {
+  width: 44px; height: 44px;
+  background: rgba(37,99,235,0.1);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.xp-item h4 { font-weight: 700; font-size: 0.95rem; margin-bottom: 2px; }
+.xp-item p { font-size: 0.85rem; color: var(--text-muted); }
+
+.levels-visual {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 36px;
+}
+.levels-visual h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 28px;
+  text-align: center;
+}
+.level-track {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+}
+.level-track::before {
+  content: '';
+  position: absolute;
+  left: 22px;
+  top: 10px; bottom: 10px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--primary), var(--indigo), var(--amber), var(--green));
+  opacity: 0.3;
+}
+.level-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+}
+.level-dot {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  z-index: 1;
+}
+.level-dot.blue-bg { background: rgba(37,99,235,0.2); border: 2px solid var(--primary); }
+.level-dot.indigo-bg { background: rgba(99,102,241,0.2); border: 2px solid var(--indigo); }
+.level-dot.amber-bg { background: rgba(245,158,11,0.2); border: 2px solid var(--amber); }
+.level-dot.green-bg { background: rgba(16,185,129,0.2); border: 2px solid var(--green); }
+.level-info h4 { font-weight: 700; font-size: 0.95rem; }
+.level-info p { font-size: 0.8rem; color: var(--text-muted); }
+
+/* ─── TESTIMONIALS ─── */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+.testimonial-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px;
+}
+.testimonial-card .stars { color: var(--amber); font-size: 0.9rem; margin-bottom: 16px; }
+.testimonial-card blockquote {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  font-style: italic;
+}
+.testimonial-card blockquote strong { color: var(--text); font-style: normal; }
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.testimonial-avatar {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--indigo));
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.testimonial-name { font-weight: 600; font-size: 0.9rem; }
+.testimonial-role { font-size: 0.78rem; color: var(--text-muted); }
+
+/* ─── CTA ─── */
+.cta-section {
+  text-align: center;
+  padding: 80px 0 96px;
+}
+.cta-box {
+  background: linear-gradient(135deg, rgba(37,99,235,0.1), rgba(99,102,241,0.08));
+  border: 1px solid rgba(37,99,235,0.2);
+  border-radius: 28px;
+  padding: 64px 48px;
+  position: relative;
+  overflow: hidden;
+}
+.cta-box::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(37,99,235,0.1) 0%, transparent 70%);
+}
+.cta-box h2 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+.cta-box p {
+  color: var(--text-muted);
+  max-width: 480px;
+  margin: 0 auto 36px;
+  font-size: 1.05rem;
+}
+.email-form {
+  display: flex;
+  gap: 12px;
+  max-width: 460px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.email-form input {
+  flex: 1;
+  min-width: 240px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.email-form input::placeholder { color: var(--text-muted); }
+.email-form input:focus { border-color: var(--primary); }
+.email-form button {
+  padding: 16px 32px;
+  border-radius: 14px;
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.email-form button:hover {
+  background: #1D4ED8;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(37,99,235,0.4);
+}
+
+/* ─── FOOTER ─── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 40px 0;
+}
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.footer-links {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.footer-links a {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--text); }
+.footer-copy {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* ─── ANIMATIONS ─── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .ask-dad-inner { grid-template-columns: 1fr; padding: 36px 28px; gap: 32px; }
+  .gamification-grid { grid-template-columns: 1fr; }
+  .emergency { padding: 40px 24px; }
+  .cta-box { padding: 48px 28px; }
+  section { padding: 60px 0; }
+}
+
+@media (max-width: 480px) {
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .features-grid { grid-template-columns: 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .phone-mockup { max-width: 260px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container">
+    <div class="nav-logo">The<span>Dad</span>App</div>
+    <a href="#download" class="nav-cta">Get the App</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">Built for young men who figure it out alone</div>
+    <h1>The <span class="highlight">Dad</span> App</h1>
+    <p class="hero-tagline">Real skills. Real talk. No judgment.</p>
+
+    <div class="hero-buttons" id="download">
+      <a href="#" class="btn-store">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        <div class="store-label"><small>Download on the</small>App Store</div>
+      </a>
+      <a href="#" class="btn-store">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.199l2.807 1.626a1 1 0 010 1.732l-2.807 1.626L15.206 12l2.492-2.492zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>
+        <div class="store-label"><small>Get it on</small>Google Play</div>
+      </a>
+    </div>
+
+    <div class="phone-mockup fade-in">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="app-icon">D</div>
+        <div class="app-title">The Dad App</div>
+        <p style="font-size:0.78rem;color:var(--text-muted);text-align:center">Choose your skill tree</p>
+        <div class="skill-pills">
+          <span class="pill pill-green">Financial Literacy</span>
+          <span class="pill pill-amber">Fix It / Auto</span>
+          <span class="pill pill-indigo">Adulting 101</span>
+        </div>
+        <div style="width:100%;margin-top:12px">
+          <div style="background:rgba(37,99,235,0.15);border-radius:10px;padding:10px 14px;font-size:0.75rem;color:#93C5FD;display:flex;align-items:center;gap:8px">
+            <span style="font-size:1.1rem">&#128172;</span> Ask a Dad anything...
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item fade-in">
+        <h3 class="blue">18.4M</h3>
+        <p>Kids without a dad at home</p>
+      </div>
+      <div class="stat-item fade-in">
+        <h3 class="green">3</h3>
+        <p>Skill Trees to master</p>
+      </div>
+      <div class="stat-item fade-in">
+        <h3 class="amber">18+</h3>
+        <p>Step-by-step lessons</p>
+      </div>
+      <div class="stat-item fade-in">
+        <h3 class="indigo">100%</h3>
+        <p>Free. Always.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section>
+  <div class="container">
+    <div class="section-header center fade-in">
+      <span class="section-label">Skill Trees</span>
+      <h2 class="section-title">Everything they never taught you</h2>
+      <p class="section-sub">Three tracks of practical, real-world knowledge — the stuff a dad would normally pass down.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card green fade-in">
+        <div class="feature-icon">&#128176;</div>
+        <h3>Financial Literacy</h3>
+        <ul>
+          <li>Building credit from zero and understanding credit scores</li>
+          <li>Budgeting, saving, and opening your first bank account</li>
+          <li>Taxes explained — W-2s, deductions, filing for free</li>
+          <li>Investing basics — compound interest, index funds, retirement</li>
+        </ul>
+      </div>
+      <div class="feature-card amber fade-in">
+        <div class="feature-icon">&#128295;</div>
+        <h3>Fix It / Auto</h3>
+        <ul>
+          <li>Change a tire, jump a battery, check your oil</li>
+          <li>Fix a running toilet, unclog a drain, patch drywall</li>
+          <li>Basic tool knowledge — what to own and how to use it</li>
+          <li>When to DIY and when to call a pro</li>
+        </ul>
+      </div>
+      <div class="feature-card indigo fade-in">
+        <div class="feature-icon">&#127891;</div>
+        <h3>Adulting 101</h3>
+        <ul>
+          <li>How to do laundry, cook basic meals, grocery shop smart</li>
+          <li>Renting your first apartment — leases, deposits, red flags</li>
+          <li>Job interviews, resumes, and professional communication</li>
+          <li>Shaving, hygiene, and taking care of yourself</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ASK A DAD -->
+<section>
+  <div class="container">
+    <div class="ask-dad fade-in">
+      <div class="ask-dad-inner">
+        <div class="ask-dad-text">
+          <span class="section-label">AI-Powered</span>
+          <h2 class="section-title">Ask a Dad</h2>
+          <p>No question is dumb. Whether it's "How do I tie a tie?" or "How do I handle a bully?" — the Ask a Dad feature gives you patient, judgment-free guidance powered by AI.</p>
+          <p style="margin-top:12px">It won't replace a real father. But it'll never leave you on read.</p>
+        </div>
+        <div class="chat-mock">
+          <div class="chat-bubble chat-user">How do I change a flat tire? I'm on the side of the road right now</div>
+          <div class="chat-bubble chat-ai"><strong>Hey, take a breath — you got this.</strong> First, pull completely off the road and turn on your hazards. Pop the trunk and grab the spare, jack, and lug wrench. Here's the step-by-step...</div>
+          <div class="chat-bubble chat-user">I don't know what a lug wrench looks like</div>
+          <div class="chat-bubble chat-ai"><strong>No worries at all.</strong> It's the L-shaped metal bar with a socket on one end. It fits over the bolts on your wheel. I'll walk you through every step — you're not alone here.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EMERGENCY MODE -->
+<section>
+  <div class="container">
+    <div class="emergency fade-in">
+      <div class="emergency-icon">&#128680;</div>
+      <h2 class="section-title">Emergency Mode</h2>
+      <p>Some situations can't wait. Emergency Mode gives you instant access to step-by-step crisis guides and direct hotline numbers — no scrolling, no searching.</p>
+      <div class="emergency-grid">
+        <div class="emergency-item">
+          <h4>&#128690; Car Broke Down</h4>
+          <p>Step-by-step safety guide + roadside assistance numbers</p>
+        </div>
+        <div class="emergency-item">
+          <h4>&#127974; Housing Crisis</h4>
+          <p>Emergency shelter resources + tenant rights info</p>
+        </div>
+        <div class="emergency-item">
+          <h4>&#128150; Mental Health</h4>
+          <p>Crisis Text Line, 988 Lifeline, and coping strategies</p>
+        </div>
+        <div class="emergency-item">
+          <h4>&#128176; Money Emergency</h4>
+          <p>Emergency funds, food banks, and assistance programs</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GAMIFICATION -->
+<section>
+  <div class="container">
+    <div class="gamification-grid">
+      <div class="gamification-text fade-in">
+        <span class="section-label">Level Up</span>
+        <h2 class="section-title">Learning should feel like winning</h2>
+        <p>Every lesson completed earns XP. Every streak builds momentum. Every badge is proof you're becoming the man you're meant to be.</p>
+        <div class="xp-features">
+          <div class="xp-item">
+            <div class="xp-icon">&#9889;</div>
+            <div>
+              <h4>XP &amp; Streaks</h4>
+              <p>Earn XP for every lesson. Keep your streak alive and unlock bonus content.</p>
+            </div>
+          </div>
+          <div class="xp-item">
+            <div class="xp-icon">&#127942;</div>
+            <div>
+              <h4>Badges</h4>
+              <p>Collect badges like "First Budget," "Oil Change Pro," and "Interview Ready."</p>
+            </div>
+          </div>
+          <div class="xp-item">
+            <div class="xp-icon">&#128200;</div>
+            <div>
+              <h4>Progress Tracking</h4>
+              <p>See how far you've come across all three skill trees.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="levels-visual fade-in">
+        <h3>Your Journey</h3>
+        <div class="level-track">
+          <div class="level-item">
+            <div class="level-dot blue-bg">&#127793;</div>
+            <div class="level-info">
+              <h4>Apprentice</h4>
+              <p>0 - 500 XP &middot; Just getting started</p>
+            </div>
+          </div>
+          <div class="level-item">
+            <div class="level-dot indigo-bg">&#128170;</div>
+            <div class="level-info">
+              <h4>Handy Man</h4>
+              <p>500 - 1,500 XP &middot; Building real skills</p>
+            </div>
+          </div>
+          <div class="level-item">
+            <div class="level-dot amber-bg">&#128274;</div>
+            <div class="level-info">
+              <h4>Self-Made</h4>
+              <p>1,500 - 3,000 XP &middot; Independent and capable</p>
+            </div>
+          </div>
+          <div class="level-item">
+            <div class="level-dot green-bg">&#128081;</div>
+            <div class="level-info">
+              <h4>OG Dad</h4>
+              <p>3,000+ XP &middot; Ready to mentor others</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="container">
+    <div class="section-header center fade-in">
+      <span class="section-label">Stories</span>
+      <h2 class="section-title">Words from the community</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-in">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <blockquote>"I literally didn't know how to do my taxes. My mom tried but she didn't really know either. <strong>This app walked me through it step by step.</strong> Filed for free and got a refund."</blockquote>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">MJ</div>
+          <div>
+            <div class="testimonial-name">Marcus J.</div>
+            <div class="testimonial-role">Age 19, Atlanta</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-in">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <blockquote>"Got a flat on the highway and panicked. Opened the app, hit Emergency Mode, and <strong>it talked me through the whole thing.</strong> Felt like someone actually had my back."</blockquote>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">DT</div>
+          <div>
+            <div class="testimonial-name">David T.</div>
+            <div class="testimonial-role">Age 17, Phoenix</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-in">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <blockquote>"The Ask a Dad feature is wild. I asked how to shave properly and it gave me <strong>a better answer than any YouTube video.</strong> No judgment, just help. Wish I had this years ago."</blockquote>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">KC</div>
+          <div>
+            <div class="testimonial-name">Kevin C.</div>
+            <div class="testimonial-role">Age 22, Chicago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-box fade-in">
+      <h2>Every kid deserves guidance</h2>
+      <p>Be the first to know when The Dad App launches. Drop your email and we'll keep you posted — no spam, just updates.</p>
+      <form class="email-form" onsubmit="handleSignup(event)">
+        <input type="email" placeholder="your@email.com" required>
+        <button type="submit">Notify Me</button>
+      </form>
+      <p id="signup-msg" style="font-size:0.85rem;margin-top:16px;display:none;color:var(--green);font-weight:600"></p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-copy">&copy; 2026 The Dad App. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Contact</a>
+        <a href="#">About</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Fade-in on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Email signup
+function handleSignup(e) {
+  e.preventDefault();
+  const input = e.target.querySelector('input');
+  const msg = document.getElementById('signup-msg');
+  msg.textContent = "You're on the list. We'll be in touch.";
+  msg.style.display = 'block';
+  input.value = '';
+  setTimeout(() => { msg.style.display = 'none'; }, 4000);
+}
+</script>
+
+</body>
+</html>
