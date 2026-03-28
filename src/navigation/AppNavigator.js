@@ -14,6 +14,10 @@ import ProfileScreen from '../screens/ProfileScreen';
 import ExploreScreen from '../screens/ExploreScreen';
 import ProgramDetailScreen from '../screens/ProgramDetailScreen';
 import GuardianDashboardScreen from '../screens/GuardianDashboardScreen';
+import MessagesScreen from '../screens/MessagesScreen';
+import ChatScreen from '../screens/ChatScreen';
+import MentorDiscoveryScreen from '../screens/MentorDiscoveryScreen';
+import MentorProfileScreen from '../screens/MentorProfileScreen';
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -74,6 +78,24 @@ function ComingSoonScreen() {
 
 // ─── Role-based tab configurations ───
 
+function MessagesStack() {
+  return (
+    <Stack.Navigator screenOptions={screenOptions}>
+      <Stack.Screen name="MessagesList" component={MessagesScreen} options={{ title: 'Messages' }} />
+      <Stack.Screen name="Chat" component={ChatScreen} options={({ route }) => ({ title: route.params?.title || 'Chat', headerBackTitle: 'Back' })} />
+    </Stack.Navigator>
+  );
+}
+
+function MentorStack() {
+  return (
+    <Stack.Navigator screenOptions={screenOptions}>
+      <Stack.Screen name="MentorDiscovery" component={MentorDiscoveryScreen} options={{ title: 'Find a Mentor' }} />
+      <Stack.Screen name="MentorProfile" component={MentorProfileScreen} options={{ title: '', headerBackTitle: 'Back' }} />
+    </Stack.Navigator>
+  );
+}
+
 function ExploreStack() {
   return (
     <Stack.Navigator screenOptions={screenOptions}>
@@ -99,22 +121,21 @@ function KidTabs({ onReset }) {
         }}
       />
       <Tab.Screen
+        name="Mentors"
+        component={MentorStack}
+        options={{
+          tabBarIcon: ({ focused, color, size }) => (
+            <Ionicons name={focused ? 'hand-left' : 'hand-left-outline'} size={size} color={color} />
+          ),
+        }}
+      />
+      <Tab.Screen
         name="Ask Dad"
         component={AskDadScreen}
         options={{
           tabBarIcon: ({ focused, color, size }) => (
             <Ionicons name={focused ? 'chatbubbles' : 'chatbubbles-outline'} size={size} color={color} />
           ),
-        }}
-      />
-      <Tab.Screen
-        name="Emergency"
-        component={EmergencyScreen}
-        options={{
-          tabBarIcon: ({ size }) => (
-            <Ionicons name="warning-outline" size={size} color={COLORS.red} />
-          ),
-          tabBarActiveTintColor: COLORS.red,
         }}
       />
     </Tab.Navigator>
@@ -153,7 +174,7 @@ function GuardianTabs() {
       />
       <Tab.Screen
         name="Messages"
-        component={ComingSoonScreen}
+        component={MessagesStack}
         options={{
           tabBarIcon: ({ focused, color, size }) => (
             <Ionicons name={focused ? 'chatbox' : 'chatbox-outline'} size={size} color={color} />
@@ -196,7 +217,7 @@ function MentorTabs() {
       />
       <Tab.Screen
         name="Messages"
-        component={ComingSoonScreen}
+        component={MessagesStack}
         options={{
           tabBarIcon: ({ focused, color, size }) => (
             <Ionicons name={focused ? 'chatbox' : 'chatbox-outline'} size={size} color={color} />
